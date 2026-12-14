@@ -1,176 +1,181 @@
 {
-    "v": 1,
-    "slug": "products",
-    "modelLabel": "product",
-    "pluralModelLabel": "products",
-    "navigationLabel": "Products",
-    "recordRouteKeyName": "id",
-    "recordTitleAttribute": "name",
-    "form": {
-        "columns": {
-            "default": 1,
-            "md": 2
-        },
-        "components": [
-            {
-                "component": "TextInput",
-                "maxLength": 255,
-                "name": "name",
-                "label": "Name",
-                "required": true
-            },
-            {
-                "component": "TextInput",
-                "maxLength": 32,
-                "name": "sku",
-                "label": "SKU",
-                "required": true
-            },
-            {
-                "component": "TextInput",
-                "prefix": "Rp",
-                "name": "cost_price",
-                "label": "Harga beli",
-                "required": true,
-                "inputMode": "decimal",
-                "minValue": 0.0
-            },
-            {
-                "component": "TextInput",
-                "prefix": "Rp",
-                "name": "sell_price",
-                "label": "Harga jual",
-                "required": true,
-                "inputMode": "decimal",
-                "minValue": 0.0
-            },
-            {
-                "component": "TextInput",
-                "suffix": "unit",
-                "name": "reorder_level",
-                "label": "Batas stok menipis",
-                "required": true,
-                "type": "number",
-                "inputMode": "numeric",
-                "minValue": 0
-            },
-            {
-                "component": "Toggle",
-                "default": false,
-                "name": "is_active",
-                "label": "Aktif",
-                "required": false
-            }
-        ]
+  "v": 1,
+  "slug": "products",
+  "modelLabel": "product",
+  "pluralModelLabel": "products",
+  "navigationLabel": "Products",
+  "recordRouteKeyName": "id",
+  "recordTitleAttribute": "name",
+  "form": {
+    "columns": {
+      "default": 1,
+      "md": 2
     },
-    "table": {
-        "columns": [
-            {
-                "component": "TextColumn",
-                "name": "name",
-                "label": "Name",
-                "sortable": true,
-                "searchable": true,
-                "toggleable": false,
-                "card": "title",
-                "description": "sku"
-            },
-            {
-                "component": "TextColumn",
-                "name": "stock",
-                "label": "Stock",
-                "sortable": true,
-                "searchable": false,
-                "toggleable": false,
-                "alignment": "end",
-                "card": "meta",
-                "numeric": {
-                    "decimalPlaces": 0
-                }
-            },
-            {
-                "component": "TextColumn",
-                "name": "sell_price",
-                "label": "Sell price",
-                "sortable": true,
-                "searchable": false,
-                "toggleable": false,
-                "alignment": "end",
-                "card": "meta",
-                "numeric": {
-                    "currency": "IDR"
-                }
-            }
-        ],
-        "filters": [],
-        "recordActions": [
-            {
-                "name": "adjust-stock",
-                "label": "Adjust stock",
-                "requiresConfirmation": false,
-                "schema": [
-                    {
-                        "component": "TextInput",
-                        "inputMode": "numeric",
-                        "name": "delta",
-                        "label": "Perubahan stok",
-                        "required": true,
-                        "type": "number"
-                    },
-                    {
-                        "component": "Textarea",
-                        "nullable": true,
-                        "name": "note",
-                        "label": "Catatan",
-                        "required": false
-                    }
-                ],
-                "modalWidth": "2xl"
-            },
-            {
-                "group": [
-                    {
-                        "name": "edit",
-                        "label": "Edit",
-                        "icon": "pencil",
-                        "requiresConfirmation": false
-                    },
-                    {
-                        "name": "delete",
-                        "label": "Delete",
-                        "icon": "trash",
-                        "color": "danger",
-                        "requiresConfirmation": true,
-                        "modalWidth": "md"
-                    }
-                ]
-            }
-        ],
-        "toolbarActions": [
-            {
-                "name": "delete",
-                "label": "Delete",
-                "icon": "trash",
-                "color": "danger",
-                "requiresConfirmation": true,
-                "modalWidth": "md",
-                "deselectRecordsAfterCompletion": true
-            }
-        ],
-        "headerActions": [],
-        "createAnother": true,
+    "components": [
+      {
+        "component": "TextInput",
+        "maxLength": 255,
+        "name": "name",
+        "label": "Name",
+        "required": true
+      },
+      {
+        "component": "TextInput",
+        "maxLength": 32,
+        "name": "sku",
+        "label": "SKU",
+        "required": true
+      },
+      {
+        "component": "TextInput",
+        "prefix": "Rp",
+        "name": "cost_price",
+        "label": "Harga beli",
+        "required": true,
+        "inputMode": "decimal",
+        "minValue": 0.0
+      },
+      {
+        "component": "TextInput",
+        "prefix": "Rp",
+        "name": "sell_price",
+        "label": "Harga jual",
+        "required": true,
+        "inputMode": "decimal",
+        "minValue": 0.0
+      },
+      {
+        "component": "TextInput",
+        "suffix": "unit",
+        "name": "reorder_level",
+        "label": "Batas stok menipis",
+        "required": true,
+        "type": "number",
+        "inputMode": "numeric",
+        "minValue": 0
+      },
+      {
+        "component": "Toggle",
+        "default": false,
+        "name": "is_active",
+        "label": "Aktif",
+        "required": false
+      }
+    ]
+  },
+  "table": {
+    "columns": [
+      {
+        "component": "TextColumn",
+        "name": "name",
+        "label": "Name",
+        "sortable": true,
         "searchable": true,
-        "paginationPageOptions": [10, 25, 50, 100],
-        "defaultPaginationPageOption": 10,
-        "maxSelectableRecords": 1000,
-        "filtersLayout": "dropdown",
-        "filtersFormColumns": {
-            "default": 1,
-            "md": 2,
-            "2xl": 3,
-            "4xl": 4
-        },
-        "filtersFormWidth": "sm"
+        "toggleable": false,
+        "card": "title",
+        "description": "sku"
+      },
+      {
+        "component": "TextColumn",
+        "name": "stock",
+        "label": "Stock",
+        "sortable": true,
+        "searchable": false,
+        "toggleable": false,
+        "alignment": "end",
+        "card": "meta",
+        "numeric": {
+          "decimalPlaces": 0
+        }
+      },
+      {
+        "component": "TextColumn",
+        "name": "sell_price",
+        "label": "Sell price",
+        "sortable": true,
+        "searchable": false,
+        "toggleable": false,
+        "alignment": "end",
+        "card": "meta",
+        "numeric": {
+          "currency": "IDR"
+        }
+      }
+    ],
+    "filters": [],
+    "recordActions": [
+      {
+        "name": "adjust-stock",
+        "label": "Adjust stock",
+        "requiresConfirmation": false,
+        "schema": [
+          {
+            "component": "TextInput",
+            "inputMode": "numeric",
+            "name": "delta",
+            "label": "Perubahan stok",
+            "required": true,
+            "type": "number"
+          },
+          {
+            "component": "Textarea",
+            "nullable": true,
+            "name": "note",
+            "label": "Catatan",
+            "required": false
+          }
+        ],
+        "modalWidth": "2xl"
+      },
+      {
+        "group": [
+          {
+            "name": "edit",
+            "label": "Edit",
+            "icon": "pencil",
+            "requiresConfirmation": false
+          },
+          {
+            "name": "delete",
+            "label": "Delete",
+            "icon": "trash",
+            "color": "danger",
+            "requiresConfirmation": true,
+            "modalWidth": "md"
+          }
+        ]
+      }
+    ],
+    "toolbarActions": [
+      {
+        "name": "delete",
+        "label": "Delete",
+        "icon": "trash",
+        "color": "danger",
+        "requiresConfirmation": true,
+        "modalWidth": "md",
+        "deselectRecordsAfterCompletion": true
+      }
+    ],
+    "headerActions": [],
+    "createAnother": true,
+    "searchable": true,
+    "paginationPageOptions": [
+      10,
+      25,
+      50,
+      100
+    ],
+    "defaultPaginationPageOption": 10,
+    "maxSelectableRecords": 1000,
+    "filtersLayout": "dropdown",
+    "filtersFormColumns": {
+      "default": 1,
+      "md": 2,
+      "2xl": 3,
+      "4xl": 4
     },
-    "formActionsAreSticky": true
+    "filtersFormWidth": "sm"
+  },
+  "formActionsAreSticky": true
 }
