@@ -1,4 +1,5 @@
 mod inspire;
+mod make_halogen_user;
 
 use laravel::schedule::{self, Schedule};
 
