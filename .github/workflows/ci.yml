@@ -34,7 +34,7 @@ jobs:
             CARGO_INCREMENTAL: 0
             # Override .cargo/config.toml's shared local build-dir for rust-cache...
             CARGO_BUILD_BUILD_DIR: '{workspace-root}/target'
-            DATABASE_URL: mariadb://root:password@127.0.0.1:3306/laravel
+            DATABASE_URL: mariadb://root:password@127.0.0.1:3306/inven
         steps:
             - uses: actions/checkout@v7
 
