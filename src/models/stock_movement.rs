@@ -9,6 +9,7 @@ pub struct StockMovement {
     pub delta: i32,
     pub balance_after: i32,
     pub note: Option<String>,
+    pub sale_id: Option<i64>,
     pub created_at: Timestamp,
     pub updated_at: Timestamp,
 }
